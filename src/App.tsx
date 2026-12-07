@@ -7,7 +7,7 @@ import BookDetail from "./pages/BookDetails";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
-
+import Footer from "./components/Footer";
 import type { Book } from "./types/Book";
 
 interface BookDetailPageProps {
@@ -159,27 +159,35 @@ function App() {
   );
 
   return (
-    <div className="app">
+    <div className="app-layout">
       <Navbar />
 
-      <Routes>
-        <Route path="/" element={<Home books={books} />} />
-        <Route path="/home" element={<Home books={books} />} />
-        <Route path="/books" element={bookListing} />
-        <Route path="/about" element={<About />} />
-        <Route path="/contact" element={<Contact />} />
+      <main className="main-content">
+        <Routes>
+          <Route path="/" element={<Home books={books} />} />
 
-        <Route
-          path="/books/:bookId"
-          element={
-            <BookDetailPage
-              books={books}
-              booksLoading={booksLoading}
-              onAddToCart={addToCart}
-            />
-          }
-        />
-      </Routes>
+          <Route path="/home" element={<Home books={books} />} />
+
+          <Route path="/books" element={bookListing} />
+
+          <Route
+            path="/books/:bookId"
+            element={
+              <BookDetailPage
+                books={books}
+                booksLoading={booksLoading}
+                onAddToCart={addToCart}
+              />
+            }
+          />
+
+          <Route path="/about" element={<About />} />
+
+          <Route path="/contact" element={<Contact />} />
+        </Routes>
+      </main>
+
+      <Footer />
     </div>
   );
 }

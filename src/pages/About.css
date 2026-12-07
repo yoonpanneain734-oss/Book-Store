@@ -2,12 +2,14 @@
     width: 100%;
     color: #514438;
     background-color: #fffdf8;
+    box-sizing: border-box;
 }
 
 .about-hero {
     text-align: center;
-    padding: 85px 20px;
+    padding: 75px 20px;
     background-color: #f5eee5;
+    box-sizing: border-box;
 }
 
 .about-label {
@@ -15,7 +17,7 @@
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 3px;
-    margin-top: -35px;
+    margin: -35px 0 0 15px;
 }
 
 .about-hero h1 {
@@ -25,21 +27,25 @@
 }
 
 .about-hero p:last-child {
+    color: #75685d;
     font-size: 16px;
     line-height: 1.7;
+    margin: 0;
 }
 
 .about-story {
     max-width: 1150px;
-    margin: 80px auto;
+    margin: 70px auto;
     padding: 0 30px;
     display: flex;
     align-items: center;
     gap: 60px;
+    box-sizing: border-box;
 }
 
 .about-story-image {
     flex: 1;
+    min-width: 0;
 }
 
 .about-story-image img {
@@ -51,6 +57,7 @@
 
 .about-story-content {
     flex: 1;
+    min-width: 0;
 }
 
 .about-subtitle {
@@ -58,6 +65,7 @@
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 2px;
+    margin: 0;
 }
 
 .about-story-content h2 {
@@ -70,7 +78,7 @@
     font-size: 15px;
     line-height: 1.9;
     color: #75685d;
-    margin-bottom: 14px;
+    margin: 0 0 14px;
 }
 
 .about-values {
@@ -78,8 +86,9 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
     max-width: 1100px;
-    margin: 80px auto;
+    margin: 70px auto;
     padding: 0 30px;
+    box-sizing: border-box;
 }
 
 .value-card {
@@ -112,18 +121,21 @@
 
 .about-bottom {
     text-align: center;
-    padding: 65px 20px;
+    padding: 55px 20px;
     background-color: #f5eee5;
+    box-sizing: border-box;
 }
 
 .about-bottom h2 {
     color: #70452c;
     font-size: 30px;
+    margin: 0;
 }
 
 .about-bottom p {
     color: #75685d;
     margin: 15px 0 25px;
+    line-height: 1.7;
 }
 
 .about-bottom button {
@@ -134,11 +146,22 @@
     border-radius: 25px;
     font-size: 14px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: 0.3s ease;
 }
 
 .about-bottom button:hover {
     background-color: #70452c;
+    transform: translateY(-2px);
+}
+
+.about-page::after {
+    content: "";
+    display: block;
+    width: 85%;
+    max-width: 1100px;
+    height: 1px;
+    background-color: #dfd2c4;
+    margin: 0 auto;
 }
 
 @media (max-width: 900px) {
@@ -153,21 +176,30 @@
     .about-values {
         gap: 15px;
     }
+
+    .value-card {
+        padding: 30px 18px;
+    }
 }
 
 @media (max-width: 768px) {
     .about-hero {
-        padding: 65px 20px;
+        padding: 55px 20px;
     }
 
     .about-hero h1 {
         font-size: 30px;
     }
 
+    .about-hero p:last-child {
+        font-size: 14px;
+    }
+
     .about-story {
         flex-direction: column;
-        margin: 50px auto;
-        gap: 30px;
+        margin: 45px auto;
+        padding: 0 20px;
+        gap: 25px;
     }
 
     .about-story-image,
@@ -185,11 +217,46 @@
 
     .about-values {
         grid-template-columns: 1fr;
-        margin: 50px auto;
+        margin: 45px auto;
         padding: 0 20px;
+        gap: 18px;
+    }
+
+    .about-bottom {
+        padding: 45px 20px;
     }
 
     .about-bottom h2 {
         font-size: 24px;
+    }
+
+    .about-page::after {
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero h1 {
+        font-size: 27px;
+    }
+
+    .about-story-image img {
+        height: 230px;
+    }
+
+    .about-story-content h2 {
+        font-size: 24px;
+    }
+
+    .about-story-content p {
+        font-size: 14px;
+    }
+
+    .value-card {
+        padding: 28px 20px;
+    }
+
+    .about-bottom h2 {
+        font-size: 22px;
     }
 }

@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { BookOpen, Heart, Star } from "lucide-react";
 import "./About.css";
+import booksImage from "../assets/Books.jpg";
 
 const About = () => {
   const navigate = useNavigate();
@@ -19,10 +20,7 @@ const About = () => {
       {/* Our Story */}
       <section className="about-story">
         <div className="about-story-image">
-          <img
-            src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800"
-            alt="Beautiful bookstore"
-          />
+          <img src={booksImage} alt="Bookshelf" />
         </div>
 
         <div className="about-story-content">
