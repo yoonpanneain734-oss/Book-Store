@@ -31,7 +31,7 @@ const Footer = () => {
 
           <p>
             <Mail size={17} />
-            bookstore@example.com
+            bookstore@email.com
           </p>
 
           <p>

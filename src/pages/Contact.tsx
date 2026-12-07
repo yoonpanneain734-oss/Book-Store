@@ -49,7 +49,7 @@ const Contact = () => {
             <Mail size={22} />
             <div>
               <h3>Email</h3>
-              <p>bookstore@example.com</p>
+              <p>bookstore@email.com</p>
             </div>
           </div>
 
