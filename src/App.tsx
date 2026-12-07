@@ -5,6 +5,9 @@ import Navbar from "./components/Navbar/Navbar";
 import BookListing from "./pages/BookListing";
 import BookDetail from "./pages/BookDetails";
 import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
+
 import type { Book } from "./types/Book";
 
 interface BookDetailPageProps {
@@ -135,19 +138,16 @@ function App() {
     fetchBooks();
   }, []);
 
-  // View Book Details
   const viewDetails = (book: Book) => {
     const bookId = book.key.split("/").pop();
     navigate(`/books/${bookId}`);
   };
 
-  // Add to Cart
   const addToCart = (book: Book) => {
     console.log("Added to Cart:", book);
     alert(`${book.title} added to cart!`);
   };
 
-  // Book Listing
   const bookListing = error ? (
     <p className="no-books">{error}</p>
   ) : (
@@ -164,10 +164,10 @@ function App() {
 
       <Routes>
         <Route path="/" element={<Home books={books} />} />
-
         <Route path="/home" element={<Home books={books} />} />
-
         <Route path="/books" element={bookListing} />
+        <Route path="/about" element={<About />} />
+        <Route path="/contact" element={<Contact />} />
 
         <Route
           path="/books/:bookId"

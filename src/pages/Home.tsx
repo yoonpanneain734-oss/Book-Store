@@ -76,7 +76,7 @@ const Home = ({ books }: HomeProps) => {
             expore new stories, and find inspiration through reading.
           </h3>
 
-          <button className="about-btn" onClick={() => navigate("/book")}>
+          <button className="about-btn" onClick={() => navigate("/books")}>
             Start Exploring
           </button>
         </div>

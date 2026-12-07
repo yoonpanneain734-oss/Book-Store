@@ -1,10 +1,8 @@
-
 .home-page {
   width: 100%;
   background: #fffdf8;
 }
 
-/* Hero Section */
 .home-hero {
   display: flex;
   align-items: center;
@@ -175,7 +173,6 @@
   color: white;
 }
 
-/* About Section */
 .home-about {
   padding: 60px 8%;
   background: #f6f0e9;
@@ -196,7 +193,6 @@
   line-height: 1.8;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
   .featured-books {
     grid-template-columns: repeat(2, 1fr);
