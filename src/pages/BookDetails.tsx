@@ -15,9 +15,7 @@ const BookDetail = ({ book, onAddToCart, onBack }: BookDetailProps) => {
 
         <div className="detail-info">
           <h1>{book.title}</h1>
-
           <p className="detail-author">By {book.author}</p>
-
           <div className="detail-description">
             <h3>Description</h3>
             <p>{book.description}</p>
