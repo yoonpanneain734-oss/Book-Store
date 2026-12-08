@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import type { BookListingProps } from "../types/Book";
 import "./BookListing.css";
 
@@ -7,14 +8,17 @@ const BookListing = ({
   onAddToCart,
   onViewDetails,
 }: BookListingProps) => {
-  const [search, setSearch] = useState("");
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("search") || "";
   const [page, setPage] = useState(1);
   const booksPerPage = 8;
 
-  const filteredBooks = books.filter(
-    (book) =>
-      book.title.toLowerCase().includes(search.toLowerCase()) ||
-      book.author.toLowerCase().includes(search.toLowerCase()),
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
+
+  const filteredBooks = books.filter((book) =>
+    book.title.toLowerCase().includes(search.trim().toLowerCase()),
   );
 
   const totalPages = Math.ceil(filteredBooks.length / booksPerPage);
@@ -27,19 +31,17 @@ const BookListing = ({
   return (
     <div className="book-listing">
       <h1>Explore Our Books</h1>
+
       <p>Find your next favorite</p>
 
-      <input
-        type="text"
-        className="search-box"
-        placeholder="Search book or author..."
-        value={search}
-        onChange={(e) => {
-          setSearch(e.target.value);
-          setPage(1);
-        }}
-      />
+      {/* Search Result Message */}
+      {search && (
+        <p className="search-result">
+          Search results for: <strong>{search}</strong>
+        </p>
+      )}
 
+      {/* Book List */}
       <div className="book-list">
         {displayBooks.map((book) => (
           <div className="book-card" key={book.id}>
@@ -49,7 +51,9 @@ const BookListing = ({
 
             <div className="book-info">
               <h3>{book.title}</h3>
+
               <p>By {book.author}</p>
+
               <h4>{book.price.toLocaleString()} MMK</h4>
 
               <button
@@ -67,7 +71,15 @@ const BookListing = ({
         ))}
       </div>
 
-      {displayBooks.length === 0 && <p className="no-books">No books found.</p>}
+      {/* No Books Found */}
+      {displayBooks.length === 0 && (
+        <p className="no-books">
+          No books found
+          {search && ` for "${search}"`}.
+        </p>
+      )}
+
+      {/* Pagination */}
       {totalPages > 1 && (
         <div className="pagination">
           <button disabled={page === 1} onClick={() => setPage(page - 1)}>
