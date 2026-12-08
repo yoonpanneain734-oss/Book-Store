@@ -1,8 +1,7 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   BookOpen,
-  Heart,
   Search,
   ShoppingCart,
   UserRound,
@@ -13,41 +12,52 @@ import "./Navbar.css";
 
 const Navbar = () => {
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchValue, setSearchValue] = useState("");
   const closeMenu = () => {
     setMenuOpen(false);
   };
 
+  const handleSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const searchTerm = searchValue.trim();
+    if (!searchTerm) return;
+    navigate(`/books?search=${encodeURIComponent(searchTerm)}`);
+    setShowSearch(false);
+    setSearchValue("");
+    closeMenu();
+  };
+
   return (
     <div className="navbar">
-      <div
-        className="navbar-logo"
-        onClick={() => {
-          navigate("/");
-          closeMenu();
-        }}
-      >
+      {/* Logo */}
+      <div className="navbar-logo">
         <BookOpen size={30} />
         <h2>Book Store</h2>
       </div>
 
+      {/* Navigation Menu */}
       <ul className={`navbar-menu ${menuOpen ? "show" : ""}`}>
         <li>
           <NavLink to="/home" onClick={closeMenu}>
             Home
           </NavLink>
         </li>
+
         <li>
           <NavLink to="/books" onClick={closeMenu}>
             Books
           </NavLink>
         </li>
+
         <li>
           <NavLink to="/about" onClick={closeMenu}>
             About Us
           </NavLink>
         </li>
+
         <li>
           <NavLink to="/contact" onClick={closeMenu}>
             Contact Us
@@ -55,20 +65,55 @@ const Navbar = () => {
         </li>
       </ul>
 
+      {/* Right Side */}
       <div className="navbar-right">
-        <Search />
-        <Heart />
-        <ShoppingCart />
+        {/* Search Section */}
+        <div className={`search-wrapper ${showSearch ? "active" : ""}`}>
+          <button
+            className="icon-btn"
+            type="button"
+            aria-label="Search books"
+            onClick={() => setShowSearch(!showSearch)}
+          >
+            {showSearch ? <X size={25} /> : <Search size={25} />}
+          </button>
 
-        <button className="login-btn">
+          {showSearch && (
+            <form className="navbar-search" onSubmit={handleSearch}>
+              <input
+                type="text"
+                placeholder="Search book name..."
+                value={searchValue}
+                onChange={(e) => setSearchValue(e.target.value)}
+                autoFocus
+              />
+
+              <button type="submit" aria-label="Submit search">
+                <Search size={20} />
+              </button>
+            </form>
+          )}
+        </div>
+
+        {/* Shopping Cart */}
+        <ShoppingCart size={25} className="navbar-cart" />
+
+        {/* Sign In */}
+        <button
+          className="login-btn"
+          type="button"
+          onClick={() => navigate("/login")}
+        >
           <UserRound size={18} />
           <span>Sign In</span>
         </button>
 
+        {/* Mobile Menu */}
         <button
           className="menu-toggle"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          type="button"
         >
           {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
