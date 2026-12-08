@@ -8,6 +8,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
+import Login from "./pages/Login";
 import type { Book } from "./types/Book";
 
 interface BookDetailPageProps {
@@ -169,6 +170,8 @@ function App() {
           <Route path="/home" element={<Home books={books} />} />
 
           <Route path="/books" element={bookListing} />
+
+          <Route path="/login" element={<Login />} />
 
           <Route
             path="/books/:bookId"
