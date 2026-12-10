@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, useNavigate, useParams } from "react-router-dom";
-
 import Navbar from "./components/Navbar/Navbar";
 import BookListing from "./pages/BookListing";
 import BookDetail from "./pages/BookDetails";
@@ -9,7 +8,14 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Footer from "./components/Footer";
 import Login from "./pages/Login";
+import Signup from "./pages/Signup";
+import Cart from "./pages/Cart";
+
 import type { Book } from "./types/Book";
+
+export interface CartItem extends Book {
+  quantity: number;
+}
 
 interface BookDetailPageProps {
   books: Book[];
@@ -30,7 +36,6 @@ function BookDetailPage({
 
   useEffect(() => {
     if (booksLoading) return;
-
     const book = books.find((item) => item.key.split("/").pop() === bookId);
 
     if (!book) {
@@ -79,6 +84,7 @@ function BookDetailPage({
     return (
       <div className="book-detail-page">
         <h2>Book not found!</h2>
+
         <button className="back-btn" onClick={() => navigate("/books")}>
           Back to Books
         </button>
@@ -99,9 +105,8 @@ function App() {
   const [books, setBooks] = useState<Book[]>([]);
   const [booksLoading, setBooksLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const navigate = useNavigate();
-
   useEffect(() => {
     const fetchBooks = async () => {
       try {
@@ -114,7 +119,6 @@ function App() {
         }
 
         const data = await response.json();
-
         const bookData: Book[] = data.docs.map((book: any, index: number) => ({
           id: index + 1,
           key: book.key,
@@ -145,8 +149,36 @@ function App() {
   };
 
   const addToCart = (book: Book) => {
-    console.log("Added to Cart:", book);
+    setCartItems((prevCart) => {
+      const existingBook = prevCart.find((item) => item.id === book.id);
+
+      if (existingBook) {
+        return prevCart.map((item) =>
+          item.id === book.id ? { ...item, quantity: item.quantity + 1 } : item,
+        );
+      }
+      return [...prevCart, { ...book, quantity: 1 }];
+    });
     alert(`${book.title} added to cart!`);
+  };
+
+  const updateQuantity = (id: number, change: number) => {
+    setCartItems((prevCart) =>
+      prevCart
+        .map((item) =>
+          item.id === id
+            ? {
+                ...item,
+                quantity: item.quantity + change,
+              }
+            : item,
+        )
+        .filter((item) => item.quantity > 0),
+    );
+  };
+
+  const removeFromCart = (id: number) => {
+    setCartItems((prevCart) => prevCart.filter((item) => item.id !== id));
   };
 
   const bookListing = error ? (
@@ -161,18 +193,14 @@ function App() {
 
   return (
     <div className="app-layout">
-      <Navbar />
-
+      <Navbar cartCount={0} />
       <main className="main-content">
         <Routes>
           <Route path="/" element={<Home books={books} />} />
-
           <Route path="/home" element={<Home books={books} />} />
-
           <Route path="/books" element={bookListing} />
-
           <Route path="/login" element={<Login />} />
-
+          <Route path="/signup" element={<Signup />} />
           <Route
             path="/books/:bookId"
             element={
@@ -184,8 +212,18 @@ function App() {
             }
           />
 
-          <Route path="/about" element={<About />} />
+          <Route
+            path="/cart"
+            element={
+              <Cart
+                cartItems={cartItems}
+                updateQuantity={updateQuantity}
+                removeFromCart={removeFromCart}
+              />
+            }
+          />
 
+          <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
         </Routes>
       </main>

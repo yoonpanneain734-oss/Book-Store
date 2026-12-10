@@ -10,12 +10,16 @@ import {
 } from "lucide-react";
 import "./Navbar.css";
 
-const Navbar = () => {
-  const navigate = useNavigate();
+interface NavbarProps {
+  cartCount: number;
+}
 
+const Navbar = ({ cartCount }: NavbarProps) => {
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+
   const closeMenu = () => {
     setMenuOpen(false);
   };
@@ -96,16 +100,28 @@ const Navbar = () => {
         </div>
 
         {/* Shopping Cart */}
-        <ShoppingCart size={25} className="navbar-cart" />
+        <button
+          type="button"
+          className="cart-icon-btn"
+          aria-label="Shopping Cart"
+          onClick={() => {
+            navigate("/cart");
+            closeMenu();
+          }}
+        >
+          <ShoppingCart size={25} />
 
-        {/* Sign In */}
+          {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
+        </button>
+
+        {/* Login */}
         <button
           className="login-btn"
           type="button"
           onClick={() => navigate("/login")}
         >
           <UserRound size={18} />
-          <span>Sign In</span>
+          <span>Login</span>
         </button>
 
         {/* Mobile Menu */}

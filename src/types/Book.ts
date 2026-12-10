@@ -1,4 +1,3 @@
-
 export interface Book {
   id: number
   key: string
@@ -19,4 +18,8 @@ export interface BookDetailProps {
   book: Book
   onAddToCart: (book: Book) => void
   onBack: () => void
+}
+
+export interface CartItem extends Book {
+  quantity: number;
 }
